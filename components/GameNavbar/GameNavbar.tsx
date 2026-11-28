@@ -17,6 +17,7 @@ export function GameNavbar ({
   isShowEmojiPiece,
   onClickToggleIsShowEmojiPiece,
   shareUrl,
+  hideShare,
 }: {
   isBackIconButtonLoading: boolean
   onClickBackIconButton: () => void
@@ -25,6 +26,7 @@ export function GameNavbar ({
   isShowEmojiPiece: boolean
   onClickToggleIsShowEmojiPiece: () => void
   shareUrl?: string
+  hideShare?: boolean
 }) {
   const t = useTranslations()
 
@@ -50,12 +52,13 @@ export function GameNavbar ({
             onClick={onClickToggleIsShowLabels}
           >{isShowLabels ? t('menu.hideLabel') : t('menu.showLabel')}</Button>
 
-          <ShareButtonWithPopover url={shareUrl} />
+          {!hideShare && <ShareButtonWithPopover url={shareUrl} />}
           <ThemeButton />
         </div>
 
         <div className="block md:hidden">
           <GameNavbarMenu
+            hideShare={hideShare}
             isShowEmojiPiece={isShowEmojiPiece}
             isShowLabels={isShowLabels}
             shareUrl={shareUrl}

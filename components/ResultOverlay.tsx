@@ -1,4 +1,4 @@
-import { faPlay } from '@fortawesome/free-solid-svg-icons'
+import { faPlay, faSliders } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useState } from 'react'
 import { Button } from './Button'
@@ -8,10 +8,12 @@ import { type Nullish } from '@/types/Nullish'
 import { type Piece } from '@/types/Piece'
 import { useTranslations } from 'next-intl'
 
-export function ResultOverlay ({ result, onClickNewRound, piece, disabled }: {
+export function ResultOverlay ({ result, onClickNewRound, onClickChangeSettings, piece, disabled }: {
   result?: Nullish<BoardResult>
   piece?: Nullish<Piece>
   onClickNewRound?: () => void
+  /** Shows a secondary button for changing settings when provided. */
+  onClickChangeSettings?: () => void
   disabled?: boolean
 }) {
   const t = useTranslations()
@@ -44,7 +46,7 @@ export function ResultOverlay ({ result, onClickNewRound, piece, disabled }: {
       </div>
 
       <div
-        className="animate-[result-actions_.5s_1.75s_normal_forwards] opacity-0"
+        className="flex animate-[result-actions_.5s_1.75s_normal_forwards] flex-col items-center gap-2 opacity-0"
         onAnimationEnd={() => { setIsReadonly(false) }}
       >
         <Button
@@ -55,6 +57,17 @@ export function ResultOverlay ({ result, onClickNewRound, piece, disabled }: {
         >
           {t('action.newRound')}
         </Button>
+
+        {onClickChangeSettings && (
+          <Button
+            disabled={disabled}
+            icon={<FontAwesomeIcon icon={faSliders} />}
+            readonly={isReadonly}
+            onClick={onClickChangeSettings}
+          >
+            {t('solo.changeSettings')}
+          </Button>
+        )}
       </div>
     </div>
   )

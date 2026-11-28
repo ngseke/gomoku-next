@@ -21,7 +21,9 @@
     "newRound": "再玩一輪",
     "copy": "複製",
     "save": "儲存",
-    "resume": "繼續"
+    "resume": "繼續",
+    "vsComputer": "對戰電腦",
+    "cancel": "取消"
   },
   "game": {
     "tab": {
@@ -94,5 +96,30 @@
     "winnerBlack": "贏家是黑子 (<b>{playerName}</b>)",
     "winnerWhite": "贏家是白子 (<b>{playerName}</b>)",
     "draw": "平局"
+  },
+  "solo": {
+    "title": "對戰電腦",
+    "computer": "電腦",
+    "difficulty": {
+      "label": "難度",
+      "easy": "簡單",
+      "normal": "普通",
+      "hard": "困難"
+    },
+    "firstMove": {
+      "label": "先手（黑子）",
+      "me": "我",
+      "computer": "電腦"
+    },
+    "start": "開始",
+    "restart": "重新開始",
+    "changeSettings": "更改設定",
+    "restartDialog": {
+      "title": "要重新開始嗎？",
+      "content": "目前這局的進度將會遺失。"
+    },
+    "status": {
+      "thinking": "電腦思考中"
+    }
   }
 }

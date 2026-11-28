@@ -21,7 +21,9 @@
     "newRound": "새로운 라운드",
     "copy": "복사",
     "save": "저장",
-    "resume": "재개"
+    "resume": "재개",
+    "vsComputer": "AI 대전",
+    "cancel": "취소"
   },
   "game": {
     "tab": {
@@ -94,5 +96,30 @@
     "winnerBlack": "승자는 흑색입니다 (<b>{playerName}</b>)",
     "winnerWhite": "승자는 백색입니다 (<b>{playerName}</b>)",
     "draw": "무승부입니다"
+  },
+  "solo": {
+    "title": "컴퓨터와 대전",
+    "computer": "컴퓨터",
+    "difficulty": {
+      "label": "난이도",
+      "easy": "쉬움",
+      "normal": "보통",
+      "hard": "어려움"
+    },
+    "firstMove": {
+      "label": "선수 (흑)",
+      "me": "나",
+      "computer": "컴퓨터"
+    },
+    "start": "시작",
+    "restart": "다시 시작",
+    "changeSettings": "설정 변경",
+    "restartDialog": {
+      "title": "다시 시작할까요?",
+      "content": "현재 게임의 진행 상황이 사라집니다."
+    },
+    "status": {
+      "thinking": "컴퓨터가 생각 중"
+    }
   }
 }

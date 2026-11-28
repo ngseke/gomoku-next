@@ -3,7 +3,7 @@ import { PlayerRecord } from './PlayerRecord'
 import { usePlayerRecord } from '../../hooks/usePlayerRecord'
 import { formatPlayerRecord } from '@/modules/formatPlayerRecord'
 
-export function ConnectedPlayerRecord () {
+export function ConnectedPlayerRecord ({ className }: { className?: string }) {
   const { player } = usePlayer()
 
   const { record, isRecordPending } = usePlayerRecord({ playerId: player?.id })
@@ -14,6 +14,7 @@ export function ConnectedPlayerRecord () {
 
   return (
     <PlayerRecord
+      className={className}
       emoji={player.emoji}
       loading={isRecordPending}
       loseCount={loseCount}

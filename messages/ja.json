@@ -21,7 +21,9 @@
     "newRound": "新しいラウンド",
     "copy": "コピー",
     "save": "保存",
-    "resume": "再開"
+    "resume": "再開",
+    "vsComputer": "CPU対戦",
+    "cancel": "キャンセル"
   },
   "game": {
     "tab": {
@@ -94,5 +96,30 @@
     "winnerBlack": "勝者は黒です (<b>{playerName}</b>)",
     "winnerWhite": "勝者は白です (<b>{playerName}</b>)",
     "draw": "引き分けです"
+  },
+  "solo": {
+    "title": "CPU対戦",
+    "computer": "CPU",
+    "difficulty": {
+      "label": "難易度",
+      "easy": "かんたん",
+      "normal": "ふつう",
+      "hard": "むずかしい"
+    },
+    "firstMove": {
+      "label": "先手（黒）",
+      "me": "自分",
+      "computer": "CPU"
+    },
+    "start": "スタート",
+    "restart": "やり直す",
+    "changeSettings": "設定を変更",
+    "restartDialog": {
+      "title": "やり直しますか？",
+      "content": "現在の対局の進行状況は失われます。"
+    },
+    "status": {
+      "thinking": "CPUが考え中"
+    }
   }
 }

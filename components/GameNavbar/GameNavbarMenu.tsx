@@ -15,12 +15,14 @@ export function GameNavbarMenu ({
   isShowEmojiPiece,
   onClickToggleIsShowEmojiPiece,
   shareUrl,
+  hideShare,
 }: {
   isShowLabels: boolean
   onClickToggleIsShowLabels: () => void
   isShowEmojiPiece: boolean
   onClickToggleIsShowEmojiPiece: () => void
   shareUrl?: string
+  hideShare?: boolean
 }) {
   const t = useTranslations()
 
@@ -41,17 +43,19 @@ export function GameNavbarMenu ({
       icon: faLocationCrosshairs,
       action: onClickToggleIsShowLabels,
     },
-    {
-      name: t('menu.share'),
-      icon: faShareNodes,
-      action: () => { setIsShareDialogOpen(true) },
-    },
+    ...(hideShare
+      ? []
+      : [{
+          name: t('menu.share'),
+          icon: faShareNodes,
+          action: () => { setIsShareDialogOpen(true) },
+        }]),
     {
       name: themeLabel,
       icon: themeIcon,
       action: toggleTheme,
     },
-  ] as const
+  ]
 
   return (<>
     <Menu

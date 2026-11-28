@@ -3,6 +3,8 @@
 import { type SyntheticEvent, useState, useEffect, useRef } from 'react'
 import { NewRoomButton } from '../GradientButton/NewRoomButton'
 import { JoinRoomButton } from '../GradientButton/JoinRoomButton'
+import { VsComputerButton } from '../GradientButton/VsComputerButton'
+import { useRouter } from '@/navigation'
 import { LogoText } from '../LogoText'
 import { PlayerPanel } from '../PlayerPanel'
 import { Dialog } from '../Dialog'
@@ -19,6 +21,7 @@ import { ConnectedPlayerRecord } from '../PlayerRecord/ConnectedPlayerRecord'
 
 export function Lobby () {
   const t = useTranslations()
+  const router = useRouter()
   const {
     createRoom,
     joinRoom,
@@ -83,7 +86,7 @@ export function Lobby () {
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-[3fr_3fr_2fr]">
+          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
             <NewRoomButton
               disabled={isCreatingOrJoiningRoom}
               onClick={handleClickCreateRoom}
@@ -92,8 +95,14 @@ export function Lobby () {
               disabled={isCreatingOrJoiningRoom}
               onClick={handleClickJoinRoom}
             />
+            <VsComputerButton
+              disabled={isCreatingOrJoiningRoom}
+              onClick={() => { router.push('/solo') }}
+            />
+          </div>
 
-            <ConnectedPlayerRecord />
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-3">
+            <ConnectedPlayerRecord className="sm:py-4" />
           </div>
 
           <div className="flex">

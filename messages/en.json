@@ -21,7 +21,9 @@
     "newRound": "New Round",
     "copy": "Copy",
     "save": "Save",
-    "resume": "Resume"
+    "resume": "Resume",
+    "vsComputer": "VS CPU",
+    "cancel": "Cancel"
   },
   "game": {
     "tab": {
@@ -94,5 +96,30 @@
     "winnerBlack": "The winner is black (<b>{playerName}</b>)",
     "winnerWhite": "The winner is white (<b>{playerName}</b>)",
     "draw": "It's a draw"
+  },
+  "solo": {
+    "title": "Play vs Computer",
+    "computer": "Computer",
+    "difficulty": {
+      "label": "Difficulty",
+      "easy": "Easy",
+      "normal": "Normal",
+      "hard": "Hard"
+    },
+    "firstMove": {
+      "label": "First move (Black)",
+      "me": "Me",
+      "computer": "Computer"
+    },
+    "start": "Start",
+    "restart": "Restart",
+    "changeSettings": "Change Settings",
+    "restartDialog": {
+      "title": "Restart the game?",
+      "content": "Progress in the current game will be lost."
+    },
+    "status": {
+      "thinking": "Computer is thinking"
+    }
   }
 }
