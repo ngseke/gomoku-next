@@ -1,6 +1,7 @@
 'use client'
 
-import { type SyntheticEvent, useState, useEffect, useRef } from 'react'
+import { type ComponentProps, type SyntheticEvent, useState, useEffect, useRef } from 'react'
+import { cn } from '@/modules/cn'
 import { NewRoomButton } from '../GradientButton/NewRoomButton'
 import { JoinRoomButton } from '../GradientButton/JoinRoomButton'
 import { VsComputerButton } from '../GradientButton/VsComputerButton'
@@ -18,6 +19,15 @@ import { faHashtag } from '@fortawesome/free-solid-svg-icons'
 import { Footer } from '../Footer'
 import { useTranslations } from 'next-intl'
 import { ConnectedPlayerRecord } from '../PlayerRecord/ConnectedPlayerRecord'
+
+function GroupLabel ({ className, ...restProps }: ComponentProps<'span'>) {
+  return (
+    <span
+      className={cn('text-sm font-medium text-neutral-600 dark:text-neutral-400', className)}
+      {...restProps}
+    />
+  )
+}
 
 export function Lobby () {
   const t = useTranslations()
@@ -86,22 +96,37 @@ export function Lobby () {
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-3">
-            <NewRoomButton
-              disabled={isCreatingOrJoiningRoom}
-              onClick={handleClickCreateRoom}
-            />
-            <JoinRoomButton
-              disabled={isCreatingOrJoiningRoom}
-              onClick={handleClickJoinRoom}
-            />
-            <VsComputerButton
-              disabled={isCreatingOrJoiningRoom}
-              onClick={() => { router.push('/solo') }}
-            />
+          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-[1fr_1fr_auto_1fr] sm:gap-y-2">
+            <GroupLabel className="sm:col-span-2 sm:col-start-1 sm:row-start-1">
+              {t('lobby.multiplayer')}
+            </GroupLabel>
+            <div className="sm:col-start-1 sm:row-start-2">
+              <NewRoomButton
+                disabled={isCreatingOrJoiningRoom}
+                onClick={handleClickCreateRoom}
+              />
+            </div>
+            <div className="sm:col-start-2 sm:row-start-2">
+              <JoinRoomButton
+                disabled={isCreatingOrJoiningRoom}
+                onClick={handleClickJoinRoom}
+              />
+            </div>
+
+            <hr className="my-1 border-t border-neutral-200 dark:border-neutral-800 sm:col-start-3 sm:row-start-2 sm:my-0 sm:h-full sm:border-l sm:border-t-0" />
+
+            <GroupLabel className="sm:col-start-4 sm:row-start-1">
+              {t('lobby.singlePlayer')}
+            </GroupLabel>
+            <div className="sm:col-start-4 sm:row-start-2">
+              <VsComputerButton
+                disabled={isCreatingOrJoiningRoom}
+                onClick={() => { router.push('/solo') }}
+              />
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-[1fr_1fr_auto_1fr]">
             <ConnectedPlayerRecord className="sm:py-4" />
           </div>
 

@@ -121,5 +121,9 @@
     "status": {
       "thinking": "電腦思考中"
     }
+  },
+  "lobby": {
+    "multiplayer": "多人",
+    "singlePlayer": "單人"
   }
 }

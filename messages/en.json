@@ -121,5 +121,9 @@
     "status": {
       "thinking": "Computer is thinking"
     }
+  },
+  "lobby": {
+    "multiplayer": "Multiplayer",
+    "singlePlayer": "Single Player"
   }
 }

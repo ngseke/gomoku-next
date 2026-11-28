@@ -121,5 +121,9 @@
     "status": {
       "thinking": "CPUが考え中"
     }
+  },
+  "lobby": {
+    "multiplayer": "マルチプレイ",
+    "singlePlayer": "シングルプレイ"
   }
 }

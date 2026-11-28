@@ -121,5 +121,9 @@
     "status": {
       "thinking": "컴퓨터가 생각 중"
     }
+  },
+  "lobby": {
+    "multiplayer": "멀티플레이",
+    "singlePlayer": "싱글플레이"
   }
 }
