@@ -7,6 +7,8 @@ minimumReleaseAgeExclude:
   - postcss@8.5.34
 overrides:
   '@grpc/grpc-js': ^1.14.7
+  # jwks-rsa 4 require()s ESM-only jose 6, which fails on Vercel (ERR_REQUIRE_ESM)
+  jwks-rsa: ^3.2.2
   jws@>=3 <4: ^3.2.3
   jws@>=4 <5: ^4.0.1
   postcss@<8.5.34: ^8.5.34
