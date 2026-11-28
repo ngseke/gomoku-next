@@ -6,6 +6,6 @@ export function GET () {
     version: process.version,
     execArgv: process.execArgv,
     nodeOptions: process.env.NODE_OPTIONS ?? null,
-    requireModule: (process.features as Record<string, unknown>).require_module ?? null,
+    requireModule: (process.features as unknown as Record<string, unknown>).require_module ?? null,
   })
 }
