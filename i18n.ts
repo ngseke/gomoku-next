@@ -1,12 +1,15 @@
-import { notFound } from 'next/navigation'
+import { hasLocale } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
+import { routing } from './routing'
 
-export const locales = ['en', 'zh-Hant', 'ja', 'ko'] as const
+export const locales = routing.locales
 
-export default getRequestConfig(async ({ locale }) => {
-  if (!locales.includes(locale as any)) notFound()
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale
+  const locale = hasLocale(locales, requested) ? requested : routing.defaultLocale
 
   return {
+    locale,
     messages: (await import(`./messages/${locale}.json`)).default,
   }
 })

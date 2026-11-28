@@ -3,9 +3,11 @@ import '../globals.css'
 import { Providers } from '@/providers/Providers'
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
-import { NextIntlClientProvider, useMessages } from 'next-intl'
+import { NextIntlClientProvider, hasLocale } from 'next-intl'
+import { getMessages } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+import { routing } from '@/routing'
 import { cn } from '@/modules/cn'
-import { type Locale } from '@/types/Locale'
 import { fontVariables } from './fonts'
 
 config.autoAddCss = false
@@ -15,11 +17,14 @@ export const metadata: Metadata = {
   description: 'Gomoku Next',
 }
 
-export default function RootLayout ({ children, params: { locale } }: Readonly<{
+export default async function RootLayout ({ children, params }: Readonly<{
   children: React.ReactNode
-  params: { locale: Locale }
+  params: Promise<{ locale: string }>
 }>) {
-  const messages = useMessages()
+  const { locale } = await params
+  if (!hasLocale(routing.locales, locale)) notFound()
+
+  const messages = await getMessages()
 
   return (
     <html suppressHydrationWarning lang={locale}>

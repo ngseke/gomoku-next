@@ -56,7 +56,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
             className
           )}
           disabled={Boolean(disabled) || Boolean(readonly) || Boolean(loading)}
-          href={href ?? ''}
+          href={Component === Link ? href : undefined}
           type="button"
           {...restProps}
         >

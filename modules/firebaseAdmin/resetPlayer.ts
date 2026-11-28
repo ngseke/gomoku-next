@@ -13,7 +13,7 @@ export async function resetPlayer () {
 
   if (!id) throw new Error('No auth id')
 
-  const locale = getLocaleFromCookie()
+  const locale = await getLocaleFromCookie()
 
   const randomPlayer = await generateRandomPlayer(locale)
   const name: string = auth?.name ?? randomPlayer.name

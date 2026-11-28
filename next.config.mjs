@@ -2,10 +2,12 @@ import createNextIntlPlugin from 'next-intl/plugin'
 
 const { projectId } = JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG)
 
-const withNextIntl = createNextIntlPlugin()
+const withNextIntl = createNextIntlPlugin('./i18n.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Not using next/image; disable /_next/image to reduce attack surface
+  images: { unoptimized: true },
   async rewrites () {
     return [
       {

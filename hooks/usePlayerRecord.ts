@@ -11,11 +11,11 @@ export function usePlayerRecord ({ playerId }: { playerId?: Nullish<string> }) {
   const {
     isPending: isRecordPending, data: record,
   } = useQuery<TPlayerRecord>({
-    queryKey: [playerId],
-    queryFn: async ({ queryKey }) => (
-      await axios.get(`/api/player/record/${queryKey[0] as string}`)
+    queryKey: ['playerRecord', playerId],
+    queryFn: async () => (
+      await axios.get(`/api/player/record/${playerId as string}`)
     ).data,
-    enabled: Boolean(player),
+    enabled: Boolean(player) && Boolean(playerId),
   })
 
   return {

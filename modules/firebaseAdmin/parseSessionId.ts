@@ -1,7 +1,7 @@
 import { headers } from 'next/headers'
 
-export function getSessionId () {
-  const sessionId = headers().get('X-Session-Id')
+export async function getSessionId () {
+  const sessionId = (await headers()).get('X-Session-Id')
 
   return sessionId
 }

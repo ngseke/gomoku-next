@@ -6,7 +6,7 @@ import { GridWithLabel } from './GridWithLabel'
 import { type Nullish } from '@/types/Nullish'
 import { WinningLine } from './WinningLine'
 import { type WinningLine as WinningLineType } from '@/types/WinningLine'
-import { useRef, type MouseEvent } from 'react'
+import { useRef, type MouseEvent, type RefObject } from 'react'
 import { type MousePosition } from '@/types/MousePosition'
 import { cn } from '@/modules/cn'
 import { type Piece as PieceType } from '@/types/Piece'
@@ -56,7 +56,7 @@ export function GomokuBoard ({
 
   const ref = useRef<HTMLDivElement | null>(null)
   const { width = 0 } = useResizeObserver({
-    ref,
+    ref: ref as RefObject<HTMLDivElement>,
     box: 'border-box',
   })
 

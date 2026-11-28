@@ -1,6 +1,7 @@
 import { emojis } from './emojis'
 import { getTranslations } from 'next-intl/server'
 import { type Locale } from '@/types/Locale'
+import { routing } from '@/routing'
 
 function capitalizeAllWords (string: string) {
   return string.split(' ')
@@ -14,7 +15,7 @@ function getRandomItem<Value> (array: Value[]) {
 }
 
 export async function generateRandomPlayer (locale?: Locale) {
-  const t = await getTranslations({ locale })
+  const t = await getTranslations({ locale: locale ?? routing.defaultLocale })
 
   const randomEmoji = getRandomItem(emojis)
   const localizedName = ({

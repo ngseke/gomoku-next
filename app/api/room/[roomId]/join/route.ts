@@ -24,12 +24,12 @@ function getNextPiece (roomPlayers: RoomPlayers | null): Piece | null {
 
 export const POST = withAuth(async (
   request,
-  { params }: { params: { roomId: string } }
+  { params }: { params: Promise<{ roomId: string }> }
 ) => {
   const { auth } = request
   const player = await fetchPlayer(auth)
 
-  const sessionId = getSessionId()
+  const sessionId = await getSessionId()
   if (!sessionId) {
     return Response.json(
       'Missing header `X-Session-Id`',
@@ -37,7 +37,7 @@ export const POST = withAuth(async (
     )
   }
 
-  const { roomId } = params
+  const { roomId } = await params
 
   const room = await fetchRoom(roomId)
   if (!room) {

@@ -1,0 +1,13 @@
+allowBuilds:
+  '@firebase/util': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  protobufjs: true
+minimumReleaseAgeExclude:
+  - postcss@8.5.34
+overrides:
+  '@grpc/grpc-js': ^1.14.7
+  jws@>=3 <4: ^3.2.3
+  jws@>=4 <5: ^4.0.1
+  postcss@<8.5.34: ^8.5.34
+  websocket-driver: ^0.7.5

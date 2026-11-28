@@ -3,7 +3,7 @@ import { firebaseAdminAuth } from '@/modules/firebaseAdmin/firebaseAdmin'
 import { headers } from 'next/headers'
 
 export async function parseAuthorization () {
-  const authorization = headers().get('Authorization')
+  const authorization = (await headers()).get('Authorization')
 
   const token = authorization?.split('Bearer ').pop()
 

@@ -15,8 +15,9 @@ import { withAuth } from '@/modules/firebaseAdmin/withAuth'
 
 export const POST = withAuth(async (
   request,
-  { params: { boardId, roomId } }: { params: { boardId: string, roomId: string } }
+  { params }: { params: Promise<{ boardId: string, roomId: string }> }
 ) => {
+  const { boardId, roomId } = await params
   const { auth } = request
   const { x, y } = (await request.json()) as { x: number, y: number }
 

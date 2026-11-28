@@ -7,8 +7,9 @@ import { withAuth } from '@/modules/firebaseAdmin/withAuth'
 
 export const POST = withAuth(async (
   _request,
-  { params: { roomId } }: { params: { roomId: string } }
+  { params }: { params: Promise<{ roomId: string }> }
 ) => {
+  const { roomId } = await params
   const roomRef = getRoomRef(roomId)
   const boardIdRef = roomRef.child('boardId')
 

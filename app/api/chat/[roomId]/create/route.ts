@@ -5,12 +5,12 @@ import { withAuth } from '@/modules/firebaseAdmin/withAuth'
 
 export const POST = withAuth(async (
   request,
-  { params }: { params: { roomId: string } }
+  { params }: { params: Promise<{ roomId: string }> }
 ) => {
   const { auth } = request
   const player = await fetchPlayer(auth)
 
-  const { roomId } = params
+  const { roomId } = await params
   const { message } = await request.json()
 
   const slicedMessage = (message as string).slice(0, chatMessageMaxLength)
